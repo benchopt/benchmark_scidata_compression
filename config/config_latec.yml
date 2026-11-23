@@ -1,0 +1,74 @@
+dataset:
+  # 3D fields
+  Hurricane ISABEL:
+    field: [CLOUD]
+  Miranda:
+    field: [density]
+  S3D:
+    var: [CH4]
+    step: ["1.1000E-03"]
+  Gray-Scott:
+    pattern: [gliders]
+    field: [A]
+    timestep: ["0:256"]
+  Euler-Multi-Quadrants:
+    gamma: ["1.4"]
+    field: [density]
+    timestep: ["0:64"]
+
+  # 4D fields
+  RT-Instability:
+    atwood: ["75"]
+    field: [density]
+    timestep: ["0:64"]
+  Gravity-Cooling:
+    rho0: ["4.45"]
+    metallicity: ["1"]
+    initial_temperature: ["100"]
+    field: [density]
+    timestep: ["0:32"]
+  MHD-64:
+    alfven_mach: ["0.7"]
+    sonic_mach: ["0.5"]
+    field: [density]
+    timestep: ["0:64"]
+  Supernova-Explosion:
+    field: [density]
+    timestep: ["0:32"]
+  Convective-Envelope:
+    field: [density]
+    timestep: ["0:64"]
+
+  # 5D fields
+  Synthetic:
+    ndim: [5]
+    size: [32]
+  GyroSwin:
+    trajectory: [0]
+    timestep: [100]
+    component: [real]
+  Gysela:
+    path: ["path/to/gysela.sh"]
+
+solver:
+  SZ3:
+    pwe: [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6]
+  ZFP:
+    pwe: [1e-0, 1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7]
+  SPERR:
+    pwe: [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6]
+  HPEZ:
+    pwe: [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6]
+  TTHRESH:
+    eps: [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7]
+  LATEC:
+    checkpoint: [default, fast]
+    pwe: [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6]
+  # cuSZ:
+  #   pwe: [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6]
+  # cuSZ-Hi:
+  #   pwe: [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6]
+  # cuSZp:
+  #   pwe: [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6]
+
+n-repetitions: 1

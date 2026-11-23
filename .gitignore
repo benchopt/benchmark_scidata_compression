@@ -1,0 +1,32 @@
+# Cache directories
+.pytest_cache
+__pycache__
+__cache__
+*.egg-info
+.coverage
+**/outputs
+joblib/
+.ruff_cache/
+
+# IDE specific folders
+.vscode
+
+# Config files
+benchopt.ini
+
+.DS_Store
+coverage.xml
+
+# Scientific data caches (downloaded by datasets/)
+*.bin.f32
+*.d64
+.cache/
+data/
+config.yml
+*.sh
+!install_scripts/*.sh
+
+# Cluster-specific, copied from config/*.yml.example
+config/slurm.yml
+config/slurm_solvers.yml
+config/checkpoints.yml

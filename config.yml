@@ -1,0 +1,40 @@
+hidden_plots:
+  - objective_curve
+  - boxplot
+  - bar-chart
+  - table
+
+plot_configs:
+  Global Average:
+    global_savings_reference: SZ3
+    global_savings_quantile: 20%-80%
+    plot_kind: global_savings
+    scale: semilog-y
+    with_quantiles: false
+  Rate Distortion:
+    plot_kind: rate_distortion
+    scale: semilog-x
+    rate_distortion_Y: PSNR
+    rate_distortion_X: Bits-Per-Point
+  Rate Error:
+    plot_kind: rate_distortion
+    scale: loglog
+    rate_distortion_Y: Relative Max Error
+    rate_distortion_X: Bits-Per-Point
+  Distortion Saving:
+    saving_rate_distortion_reference: SZ3
+    plot_kind: saving_rate_distortion
+    table_order: {"column":"solver","ascending":true}
+    table_hidden_columns: []
+  Error Saving:
+    saving_rate_error_reference: SZ3
+    plot_kind: saving_rate_error
+    table_order: {"column":"solver","ascending":true}
+    table_hidden_columns: []
+  Metrics:
+    plot_kind: metrics
+    scale: linear
+  Dataset Info:
+    plot_kind: dataset_info
+  Data Slice:
+    plot_kind: data_slice

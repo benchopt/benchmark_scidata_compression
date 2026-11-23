@@ -1,0 +1,12 @@
+# Copy to config/slurm_solvers.yml and fill in your cluster. Optional.
+# Per-solver overrides of config/slurm.yml (keys without the `slurm_` prefix),
+# keyed by solver name. Solvers not listed use the config/slurm.yml defaults.
+_gpu: &gpu
+  partition: <gpu_partition>
+  account: <gpu_account>
+  gres: gpu:1
+
+LATEC: *gpu
+cuSZ: *gpu
+cuSZ-Hi: *gpu
+cuSZp: *gpu

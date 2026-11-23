@@ -1,0 +1,13 @@
+# Copy to config/slurm.yml and fill in your cluster (partition, account, ...).
+# benchopt --parallel-config: one SLURM job per (dataset, solver) run.
+# CPU defaults; GPU solvers override them in config/slurm_solvers.yml.
+backend: submitit
+max_submitted_jobs: 10
+slurm_time: "02:00:00"
+slurm_partition: <cpu_partition>
+slurm_account: <cpu_account>
+slurm_cpus_per_task: 10
+
+# HPEZ/TTHRESH round-trip through $TMPDIR, too small on compute nodes.
+slurm_setup:
+  - export TMPDIR=$SCRATCH  # any large scratch dir

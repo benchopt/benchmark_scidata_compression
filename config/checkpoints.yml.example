@@ -1,0 +1,17 @@
+# Checkpoints of the solvers with a `checkpoint` parameter, one section per
+# solver name (benchmark_utils/compressor.py:CheckpointCompressor). The
+# parameter is a shipped model name (LATEC: `default`, `fast`), `finetuned`
+# (the `finetuned:` entry matching the dataset name, error if none), a
+# `named:` label or a path (`label=/path` names the curve in the plots).
+
+LATEC:
+  finetuned:
+    RT-Instability: path/to/checkpoint.pt
+    Gravity-Cooling: path/to/checkpoint.pt
+    MHD-64: path/to/checkpoint.pt
+    Convective-Envelope: path/to/checkpoint.pt
+    Gray-Scott: path/to/checkpoint.pt
+    Supernova-Explosion: path/to/checkpoint.pt
+    Euler-Multi-Quadrants: path/to/checkpoint.pt
+    GyroSwin: path/to/checkpoint.pt
+    Gysela: path/to/checkpoint.pt

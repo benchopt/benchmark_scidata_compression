@@ -1,0 +1,4 @@
+# Solver highlighted in the plots: drawn last in the curves (on top of
+# the others) and bolded in the tables. Matches the label prefix, so
+# every variant of it (checkpoints, finetuned, ...) is highlighted.
+focus: LATEC
