@@ -21,7 +21,7 @@ class Objective(BaseObjective):
     name = "Sci-Data Compression"
 
     url = (
-        "https://github.com/etyl/benchmark-scientific-data-compression"
+        "https://github.com/benchopt/benchmark_scidata_compression"
     )
 
     requirements = ["pip::numpy"]

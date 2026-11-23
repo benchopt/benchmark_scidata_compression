@@ -11,8 +11,7 @@ class Solver(CheckpointCompressor):
     shipped = MODELS
 
     requirements = [
-        'pip::"latec @ git+https://github.com/etyl/LATEC.git'
-        '@refactor-cleanup"',
+        'pip::"latec @ git+https://github.com/etyl/LATEC.git"',
         "pip::torch", "pip::pyyaml",
     ]
 

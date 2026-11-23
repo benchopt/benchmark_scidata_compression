@@ -177,7 +177,7 @@ Install
 .. code-block:: bash
 
    pip install -U benchopt
-   git clone https://github.com/etyl/benchmark-scientific-data-compression
+   git clone https://github.com/benchopt/benchmark_scidata_compression
    cd benchmark-scientific-data-compression
    benchopt install . --config config/config_latec.yml
 
@@ -291,7 +291,7 @@ since it is not counted in the rate. Implement
 ``skip(self, tensor) -> (bool, reason)`` to opt out of unsupported inputs.
 
 
-.. |Build Status| image:: https://github.com/etyl/benchmark-scientific-data-compression/workflows/Tests/badge.svg
-   :target: https://github.com/etyl/benchmark-scientific-data-compression/actions
+.. |Build Status| image:: https://github.com/benchopt/benchmark_scidata_compression/workflows/Tests/badge.svg
+   :target: https://github.com/benchopt/benchmark_scidata_compression/actions
 .. |Python 3.11+| image:: https://img.shields.io/badge/python-3.11%2B-blue
    :target: https://www.python.org/downloads/
