@@ -47,8 +47,7 @@ dataset:
     trajectory: [0]
     timestep: [100]
     component: [real]
-  Gysela:
-    path: ["path/to/gysela.sh"]
+  Gysela: {}
 
 solver:
   SZ3:

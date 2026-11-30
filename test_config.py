@@ -44,7 +44,7 @@ def check_test_dataset_get_data(dataset):
         dataset.get_instance().prepare()  # one ~1 MB PNG
         return
 
-    if dataset.name in ("CARE-2D", "Breast-USCT"):
+    if dataset.name in ("CARE-2D", "Breast-USCT", "Gysela"):
         from huggingface_hub.errors import LocalEntryNotFoundError
         try:
             dataset.get_instance()._download(local_files_only=True)
@@ -63,9 +63,6 @@ def check_test_dataset_get_data(dataset):
     if (issubclass(dataset, ClimateBenchPressDataset)
             and not dataset.get_instance().path.exists()):
         pytest.skip(f"{dataset.name} needs `benchopt prepare` first.")
-
-    if dataset.name == "Gysela":
-        pytest.skip("Gysela reads a local HDF5 file given by `path`.")
 
     if "pip::sdrbench" in (dataset.requirements or []):
         import sdrbench

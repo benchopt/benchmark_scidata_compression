@@ -10,7 +10,7 @@ decompresses it, and records the rate, the distortion and the cost.
 Datasets
 --------
 
-Everything except Gysela is downloaded by ``benchopt prepare`` (see Run);
+Every dataset is downloaded by ``benchopt prepare`` (see Run);
 ``benchopt run`` errors on data that was not prepared.
 Sources and references to cite are listed in `CITATIONS.rst <CITATIONS.rst>`_.
 
@@ -62,7 +62,7 @@ Sources and references to cite are listed in `CITATIONS.rst <CITATIONS.rst>`_.
      - ClimateBenchPress
      - 2-D
    * - Gysela
-     - local HDF5 file
+     - Hugging Face (scidata-benchmark)
      - 5-D
    * - Synthetic
      - generated (smoothed, warped noise)
@@ -215,8 +215,7 @@ config (or a single one with ``-d``). Each archive/file is downloaded once.
    benchopt prepare . --config config/config_latec.yml
    benchopt prepare . -d "Hurricane ISABEL"
 
-**2. Set local paths.** The checkpoints (``config/checkpoints.yml``)
-and the Gysela file (``path`` in ``config/config_latec.yml``) point to cluster
+**2. Set local paths.** The checkpoints (``config/checkpoints.yml``) point to cluster
 locations: edit them to match your setup.
 
 **3. Run.** See ``benchopt run -h`` for more options.
