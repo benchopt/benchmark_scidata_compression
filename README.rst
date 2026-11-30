@@ -69,8 +69,8 @@ Sources and references to cite are listed in `CITATIONS.rst <CITATIONS.rst>`_.
      - any
 
 The Well datasets use the first trajectory of the test split. The valid values
-of each simulation parameter are listed at the top of its ``datasets/*.py``
-file.
+of each simulation parameter are listed in the ``choices`` class attribute of
+each ``datasets/*.py`` class.
 
 Datasets with a time axis take a ``timestep`` parameter that selects frames
 on it:
@@ -88,11 +88,10 @@ Data locations:
 - SDRBench fields are downloaded one file at a time from
   https://huggingface.co/sdrbench (via the ``sdrbench`` package) to the
   Hugging Face cache (``HF_HOME``), or ``$SDRBENCH_CACHE`` if set. Existing
-  local copies are picked up from ``$SDRBENCH_DATA``. Brown is not on the Hub
-  and is left out.
+  local copies are picked up from ``$SDRBENCH_DATA``.
 - The Well files go to ``$THE_WELL_DATA_DIR`` if set, otherwise
   ``<data_home>/the_well``.
-- GyroSwin uses the Hugging Face cache (``HF_HOME``).
+- Hugging Face dataset use the cache (``HF_HOME``).
 - ClimateBenchPress fields (`Reichelt et al., GMD 2026
   <https://gmd.copernicus.org/articles/19/5933/2026/>`_) are read from the
   public sources of its `data-loader
@@ -122,6 +121,11 @@ Compressors
      - `SPERR <https://github.com/NCAR/SPERR>`_ via ``imagecodecs``
      - 2-3
      - CPU
+   * - JPEG-XL
+     - `JPEG XL <https://github.com/libjxl/libjxl>`_ via
+       ``imagecodecs``
+     - 2
+     - CPU
    * - SZ3
      - `SZ3 <https://github.com/szcompressor/SZ3>`_ via ``pysz``
      - 1-4
@@ -138,11 +142,6 @@ Compressors
      - `LATEC <https://github.com/etyl/LATEC>`_ (learned)
      - any
      - GPU
-   * - JPEG-XL
-     - `JPEG XL <https://github.com/libjxl/libjxl>`_ via
-       ``imagecodecs``
-     - 2
-     - CPU
    * - cuSZ
      - `cuSZ <https://github.com/szcompressor/cuSZ>`_ via its ``psz``
        binding
@@ -187,11 +186,10 @@ not available. HPEZ and TTHRESH are built into the conda env's ``bin/``,
 cuSZp into its ``lib/``, and cuSZ's ``psz`` binding is pip-installed (its
 source tree is kept in ``share/cusz-src``). The CUDA builds take ``nvcc``
 from conda-forge at torch's CUDA version; set ``CUDAARCHS`` to target GPUs
-other than V100/A100/H100 (``70;80;90``). These scripts are Linux only; on Windows, use WSL.
+other than V100/A100/H100 (``70;80;90``). These scripts are Linux only.
 
 - The binaries are looked up in ``$HPEZ_BIN`` / ``$TTHRESH_BIN``, then on
   ``PATH``.
-- LATEC reads its checkpoints from ``config/checkpoints.yml``.
 
 HPEZ and TTHRESH exchange the field with their CLI through temporary files.
 On a cluster, point ``TMPDIR`` at a scratch area with room for a raw copy of
@@ -204,8 +202,6 @@ A sweep is described by a YAML config listing the datasets, the solvers and
 their parameter grids. Ready-made configs live in ``config/``:
 
 - ``config/config_latec.yml``: 3-D, 4-D and 5-D fields, as used in LATEC.
-- ``config/config_2d.yml``: 2-D fields (CESM-ATM-2D, CARE-2D, Breast-USCT, and
-  single frames of Basilisk-Turbulence and the 2-D Well simulations).
 
 **1. Download the data.** ``benchopt prepare`` fetches every dataset of a
 config (or a single one with ``-d``). Each archive/file is downloaded once.
@@ -215,8 +211,9 @@ config (or a single one with ``-d``). Each archive/file is downloaded once.
    benchopt prepare . --config config/config_latec.yml
    benchopt prepare . -d "Hurricane ISABEL"
 
-**2. Set local paths.** The checkpoints (``config/checkpoints.yml``) point to cluster
-locations: edit them to match your setup.
+**2. Set local paths. (optional)** If using a custom checkpoint for a learned
+compresssor (for example if it was finetuned), update ``config/checkpoints.yml``
+to point to the correct locations.
 
 **3. Run.** See ``benchopt run -h`` for more options.
 
