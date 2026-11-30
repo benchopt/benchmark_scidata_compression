@@ -43,14 +43,20 @@ Sources and references to cite are listed in `CITATIONS.rst <CITATIONS.rst>`_.
        Convective-Envelope
      - The Well
      - 4-D (time × 3-D), or 3-D with a ``timestep``
-   * - GyroSwin
-     - Hugging Face (``gerkone/cbc-gyroswin-256traj``)
-     - 6-D (time × 5-D), or 5-D with a ``timestep``, bf16
    * - CARE-2D
      - Hugging Face (``scidata-benchmark/Care2D``)
      - 2-D
    * - Breast-USCT
-     - Hugging Face (``scidata-benchmark/BreastUSCT``, test split)
+     - Hugging Face (``scidata-benchmark/BreastUSCT``)
+     - 2-D
+   * - Gysela
+     - Hugging Face (``scidata-benchmark/Gysela``)
+     - 5-D
+   * - GyroSwin
+     - Hugging Face (``gerkone/cbc-gyroswin-256traj``)
+     - 6-D (time × 5-D), or 5-D with a ``timestep``
+   * - ESA-Biomass-CCI
+     - ClimateBenchPress
      - 2-D
    * - ERA5, CMIP6 (``tos``)
      - ClimateBenchPress
@@ -58,12 +64,6 @@ Sources and references to cite are listed in `CITATIONS.rst <CITATIONS.rst>`_.
    * - CAMS-NO2, CMIP6 (``ta``)
      - ClimateBenchPress
      - 4-D
-   * - ESA-Biomass-CCI
-     - ClimateBenchPress
-     - 2-D
-   * - Gysela
-     - Hugging Face (scidata-benchmark)
-     - 5-D
    * - Synthetic
      - generated (smoothed, warped noise)
      - any
